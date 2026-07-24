@@ -9,8 +9,6 @@ const EMAIL = "yeshuaaeons@gmail.com";
 
 const SOCIALS: [string, string][] = [
   ["GitHub", "https://github.com/yeshsanchez"],
-  ["Instagram", "https://www.instagram.com/eyeiaon?igsh=bzhueHRncWhqeW83&utm_source=qr"],
-  ["Facebook", "https://www.facebook.com/share/194KVYREUy/?mibextid=wwXIfr"],
 ];
 
 export default function Contact() {

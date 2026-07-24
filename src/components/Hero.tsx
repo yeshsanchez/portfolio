@@ -8,50 +8,32 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const name = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
     () => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+
       const lines = gsap.utils.toArray<HTMLElement>(".hero__name .line > span");
 
-      // entrance: clip-reveal each line
-      if (!reduce) {
-        gsap.from(lines, {
-          yPercent: 110,
-          duration: 1,
-          ease: "expo.out",
-          stagger: 0.09,
-          delay: 0.15,
-        });
+      // entrance only — clip-reveal the name, fade in the fixed chrome.
+      // (no scroll-scrub / pin: the hero just scrolls away naturally)
+      gsap.from(lines, {
+        yPercent: 110,
+        duration: 1,
+        ease: "expo.out",
+        stagger: 0.09,
+        delay: 0.15,
+      });
 
-        // fixed chrome fades in
-        gsap.from(".chrome", {
-          opacity: 0,
-          y: 12,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.12,
-          delay: 0.25,
-        });
-
-        // scrub the name out as the hero pins
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top top",
-              end: "+=100%",
-              scrub: true,
-              pin: true,
-              anticipatePin: 1,
-            },
-          })
-          .to(name.current, { letterSpacing: "0.06em", scale: 1.08, ease: "none" }, 0)
-          .to(name.current, { filter: "blur(6px)", ease: "none" }, 0.5)
-          .to(name.current, { autoAlpha: 0, ease: "none" }, 0.6)
-          .to(".cue", { autoAlpha: 0, ease: "none", duration: 0.15 }, 0);
-      }
+      gsap.from(".chrome", {
+        opacity: 0,
+        y: 12,
+        duration: 0.6,
+        ease: "power2.out",
+        stagger: 0.12,
+        delay: 0.25,
+      });
     },
     { scope: root }
   );
@@ -60,7 +42,7 @@ export default function Hero() {
     <section className="hero" ref={root} id="top">
       <HeroShader />
 
-      <h1 className="hero__name" ref={name}>
+      <h1 className="hero__name">
         <span className="line line--1">
           <span>YESHUA</span>
         </span>

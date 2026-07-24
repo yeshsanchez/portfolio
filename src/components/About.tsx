@@ -10,13 +10,12 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // token: [text, style] — "" normal, "em" serif-italic, "b" bold
 const TOKENS: [string, "" | "em" | "b"][] = [
-  ["I", ""], ["design", ""], ["and", ""], ["build", ""],
-  ["fast,", "em"], ["tactile", "em"], ["products", ""], ["for", ""],
-  ["mobile", "b"], ["and", "b"], ["web", "b"], ["—", ""],
-  ["from", ""], ["first", ""], ["sketch", ""], ["to", ""], ["shipped", ""], ["app.", ""],
-  ["Currently", ""], ["crafting", ""], ["interfaces", ""], ["from", ""], ["the", ""],
-  ["Philippines,", "em"], ["obsessed", ""], ["with", ""], ["motion,", ""],
-  ["detail,", ""], ["and", ""], ["the", ""], ["feel", ""], ["of", ""], ["a", ""], ["thing.", ""],
+  ["Hey", ""], ["—", ""], ["I'm", ""], ["a", ""],
+  ["mobile", "b"], ["and", "b"], ["web", "b"], ["developer", ""],
+  ["based", ""], ["in", ""], ["the", ""], ["Philippines.", "em"],
+  ["I", ""], ["like", ""], ["building", ""], ["fast,", "em"], ["good-looking", "em"], ["apps", ""],
+  ["and", ""], ["caring", ""], ["way", ""], ["too", ""], ["much", ""],
+  ["about", ""], ["how", ""], ["a", ""], ["thing", ""], ["feels.", "em"],
 ];
 
 export default function About() {
@@ -24,33 +23,27 @@ export default function About() {
 
   useGSAP(
     () => {
+      // text settles to ink — no scroll-driven word-by-word reveal
+      gsap.set(".manifesto .word", { color: "#0f1d15" });
+
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) {
-        gsap.set(".manifesto .word", { color: "#0f1d15" });
-        return;
-      }
+      if (reduce) return;
 
-      const words = gsap.utils.toArray<HTMLElement>(".manifesto .word");
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: "+=140%",
-          scrub: true,
-          pin: true,
-          anticipatePin: 1,
-        },
+      // light one-shot entrance — no pin, scrub, or parallax
+      gsap.from(".manifesto", {
+        autoAlpha: 0,
+        y: 24,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: { trigger: root.current, start: "top 68%" },
       });
-      tl.to(words, { color: "#0f1d15", ease: "none", stagger: 0.5 }, 0);
-      // span the parallax + portrait reveal across the full pin duration
-      const dur = tl.duration();
-      tl.from(
-        ".portrait",
-        { clipPath: "inset(0 0 100% 0)", ease: "none", duration: dur * 0.4 },
-        0
-      );
-      tl.to(".about__aside", { yPercent: -14, ease: "none", duration: dur }, 0);
+      gsap.from(".about__aside", {
+        autoAlpha: 0,
+        y: 24,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".about__aside", start: "top 82%" },
+      });
     },
     { scope: root }
   );
