@@ -94,7 +94,7 @@ export default function About() {
           </div>
           <div className="fact">
             <span className="k label">Available</span>
-            <span className="v">Freelance &amp; full-time</span>
+            <span className="v">Freelance &amp; part-time</span>
           </div>
         </div>
       </section>
