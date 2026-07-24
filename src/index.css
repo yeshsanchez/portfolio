@@ -897,6 +897,9 @@ img {
 .socials a:hover .arrow {
   transform: translate(3px, -3px);
 }
+.socials a.dl:hover .arrow {
+  transform: translateY(3px);
+}
 
 .footer {
   display: flex;
