@@ -10,12 +10,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // token: [text, style] — "" normal, "em" serif-italic, "b" bold
 const TOKENS: [string, "" | "em" | "b"][] = [
-  ["Hey", ""], ["—", ""], ["I'm", ""], ["a", ""],
-  ["mobile", "b"], ["and", "b"], ["web", "b"], ["developer", ""],
-  ["based", ""], ["in", ""], ["the", ""], ["Philippines.", "em"],
-  ["I", ""], ["like", ""], ["building", ""], ["fast,", "em"], ["good-looking", "em"], ["apps", ""],
-  ["and", ""], ["caring", ""], ["way", ""], ["too", ""], ["much", ""],
-  ["about", ""], ["how", ""], ["a", ""], ["thing", ""], ["feels.", "em"],
+  ["Hey,", ""], ["I'm", ""], ["Yeshua.", ""],
+  ["A", ""], ["mobile", "b"], ["and", "b"], ["web", "b"], ["developer", ""],
+  ["based", ""], ["in", ""], ["the", ""], ["Philippines", "em"],
+  ["who", ""], ["likes", ""], ["building", ""],
+  ["web", ""], ["&", ""], ["mobile", ""], ["apps", ""],
+  ["that", ""], ["people", ""], ["can", ""], ["actually", "em"], ["use.", "em"],
+  ["I", ""], ["love", ""], ["turning", ""], ["random", ""], ["cool", ""], ["ideas", ""],
+  ["into", ""], ["things", ""], ["that", ""], ["people", ""], ["can", ""], ["find", ""], ["interesting.", "em"],
 ];
 
 export default function About() {
