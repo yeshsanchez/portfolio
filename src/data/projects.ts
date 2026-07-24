@@ -22,8 +22,8 @@ export const projects: Project[] = [
     name: "Spotter",
     role: "Mobile App · Solo Dev",
     description:
-      "An AI-powered food & calorie tracker built for the Philippines. Snap a meal and it estimates the macros — offline-first, so it works without signal and syncs to Supabase the moment you're back online.",
-    tags: ["React Native", "Expo", "TypeScript", "Supabase", "On-device AI"],
+      "An AI-powered food & calorie tracker built for the Philippines. Snap a meal and Gemini estimates the macros in seconds — then that food is saved to your collection, so you can log it again anytime, even offline. Everything syncs to Supabase once you're back online.",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase", "Gemini API"],
     href: "https://spotter-ph.vercel.app/",
     image: spotterPoster,
     imageLabel: "SPOTTER — app.png",
