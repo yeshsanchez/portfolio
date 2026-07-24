@@ -12,6 +12,7 @@ export interface Project {
   href: string;
   image: string; // real project poster (bundled by Vite)
   imageLabel: string; // placeholder label / alt fallback
+  demo?: string; // filename in /public/demos — preview video for the lightbox
 }
 
 /** Ordered by prominence — coolest first. */
@@ -26,6 +27,7 @@ export const projects: Project[] = [
     href: "https://spotter-ph.vercel.app/",
     image: spotterPoster,
     imageLabel: "SPOTTER — app.png",
+    demo: "spotter.mp4",
   },
   {
     index: "02",
@@ -37,6 +39,7 @@ export const projects: Project[] = [
     href: "https://yeshsanchez.github.io/Kaiwa",
     image: kaiwaPoster,
     imageLabel: "KAIWA — chat.png",
+    demo: "kaiwa.mp4",
   },
   {
     index: "03",
@@ -48,6 +51,7 @@ export const projects: Project[] = [
     href: "https://github.com/yeshsanchez/Sola",
     image: solaPoster,
     imageLabel: "SOLA — dashboard.png",
+    demo: "sola.mp4",
   },
   {
     index: "04",
@@ -59,5 +63,6 @@ export const projects: Project[] = [
     href: "https://github.com/yeshsanchez/jao",
     image: jaoPoster,
     imageLabel: "JAO — menu.png",
+    demo: "jao.mp4",
   },
 ];

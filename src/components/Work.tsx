@@ -2,8 +2,11 @@ import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { projects } from "../data/projects";
+import { projects, type Project } from "../data/projects";
 import ImgPlaceholder from "./ImgPlaceholder";
+import DemoLightbox from "./DemoLightbox";
+
+const demoSrc = (p: Project) => `${import.meta.env.BASE_URL}demos/${p.demo}`;
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -12,6 +15,7 @@ export default function Work() {
   const track = useRef<HTMLDivElement>(null);
   const curRef = useRef<HTMLSpanElement>(null);
   const [stacked, setStacked] = useState(false);
+  const [demo, setDemo] = useState<Project | null>(null);
 
   useGSAP(
     () => {
@@ -22,7 +26,7 @@ export default function Work() {
       const panels = gsap.utils.toArray<HTMLElement>(".panel");
       const bitsOf = (p: HTMLElement) =>
         p.querySelectorAll(
-          ".panel__idx, .panel__title, .panel__role, .panel__desc, .panel__tags, .panel__link"
+          ".panel__idx, .panel__title, .panel__role, .panel__desc, .panel__tags, .panel__actions"
         );
 
       // ---- stacked (touch / mobile): reveal each panel on vertical enter ----
@@ -153,14 +157,25 @@ export default function Work() {
                     </span>
                   ))}
                 </div>
-                <a
-                  className="panel__link label"
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Project <span className="arrow">↗</span>
-                </a>
+                <div className="panel__actions">
+                  <a
+                    className="panel__link label"
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Project <span className="arrow">↗</span>
+                  </a>
+                  {p.demo && (
+                    <button
+                      className="panel__demo label"
+                      onClick={() => setDemo(p)}
+                    >
+                      <span className="panel__demo-ico" aria-hidden="true">▶</span>
+                      Watch preview demo
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="panel__media">
@@ -189,6 +204,14 @@ export default function Work() {
           </div>
         </div>
       </div>
+
+      {demo?.demo && (
+        <DemoLightbox
+          src={demoSrc(demo)}
+          title={demo.name}
+          onClose={() => setDemo(null)}
+        />
+      )}
     </section>
   );
 }

@@ -9,6 +9,9 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 
+# source demo footage (uncompressed originals — the web copies live in public/demos)
+videosForProjectDemos/
+
 # local claude config
 .claude/settings.local.json
 
