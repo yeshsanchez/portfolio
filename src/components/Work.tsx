@@ -166,7 +166,7 @@ export default function Work() {
                   >
                     View Project <span className="arrow">↗</span>
                   </a>
-                  {p.demo && (
+                  {(p.demo || p.demoLabel) && (
                     <button
                       className="panel__demo label"
                       onClick={() => setDemo(p)}
@@ -205,9 +205,10 @@ export default function Work() {
         </div>
       </div>
 
-      {demo?.demo && (
+      {demo && (
         <DemoLightbox
-          src={demoSrc(demo)}
+          src={demo.demo ? demoSrc(demo) : undefined}
+          placeholderLabel={demo.demoLabel}
           title={demo.name}
           onClose={() => setDemo(null)}
         />

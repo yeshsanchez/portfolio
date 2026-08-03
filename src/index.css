@@ -1009,6 +1009,30 @@ img {
   background: #000;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
+.lightbox__ph {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  width: min(900px, 82vw);
+  aspect-ratio: 16 / 10;
+  max-height: 78vh;
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background-color: rgba(235, 229, 214, 0.02);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 11px,
+    rgba(235, 229, 214, 0.05) 11px 12px
+  );
+}
+.lightbox__ph-label {
+  color: var(--bone);
+}
+.lightbox__ph-sub {
+  color: var(--muted);
+}
 .lightbox__cap {
   color: var(--muted-d);
 }

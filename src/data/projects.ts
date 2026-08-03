@@ -2,6 +2,7 @@ import spotterPoster from "../assets/projects/spotter.png";
 import kaiwaPoster from "../assets/projects/kaiwa.png";
 import solaPoster from "../assets/projects/sola.png";
 import jaoPoster from "../assets/projects/jao.png";
+import printbridgePoster from "../assets/projects/printbridge.png";
 
 export interface Project {
   index: string;
@@ -10,9 +11,10 @@ export interface Project {
   description: string;
   tags: string[];
   href: string;
-  image: string; // real project poster (bundled by Vite)
+  image?: string; // real project poster (bundled by Vite); omit for a dashed placeholder
   imageLabel: string; // placeholder label / alt fallback
   demo?: string; // filename in /public/demos — preview video for the lightbox
+  demoLabel?: string; // placeholder label shown in the lightbox until the video is ready
 }
 
 /** Ordered by prominence — coolest first. */
@@ -64,5 +66,17 @@ export const projects: Project[] = [
     image: jaoPoster,
     imageLabel: "JAO — menu.png",
     demo: "jao.mp4",
+  },
+  {
+    index: "05",
+    name: "PrintBridge",
+    role: "Self-Hosted Web App · Solo Dev",
+    description:
+      "A self-hosted home print server. Turn the Mac that's wired to a USB printer into a wireless printer the whole household can use from any phone, tablet, or laptop — no cloud, no accounts, nothing to install. It hands files off to macOS CUPS and advertises itself over Bonjour, so everything stays on your own wi-fi.",
+    tags: ["Node.js", "Express", "CUPS", "Bonjour/mDNS", "Self-hosted"],
+    href: "https://github.com/yeshsanchez/PrintBridge",
+    image: printbridgePoster,
+    imageLabel: "PRINTBRIDGE — app.png",
+    demoLabel: "PRINTBRIDGE — demo.mp4",
   },
 ];
