@@ -753,7 +753,7 @@ img {
 }
 
 .panel__media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1587 / 2245; /* exact poster ratio — no dark letterbox around the light-bg poster */
   overflow: hidden;
   border-radius: 4px;
   background-color: #0a0a0a;
@@ -807,7 +807,7 @@ img {
   gap: 28px;
 }
 .work--stacked .panel__media {
-  aspect-ratio: 4 / 5; /* portrait posters — keep the full composition on mobile */
+  aspect-ratio: 1587 / 2245; /* exact poster ratio — keep the full composition on mobile */
 }
 .work--stacked .endcap {
   width: 100%;
