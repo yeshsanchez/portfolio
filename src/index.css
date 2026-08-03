@@ -634,7 +634,10 @@ img {
   flex: 0 0 auto;
   width: min(78vw, 1080px);
   display: grid;
-  grid-template-columns: 0.8fr 1fr;
+  /* minmax(0, …) stops a long title (e.g. "PrintBridge") from blowing out the
+     text track and stealing width from the media column — every poster frame
+     is now the exact same size regardless of title length. */
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 64px);
   align-items: center;
 }
@@ -654,6 +657,11 @@ img {
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 0.95;
+}
+/* long single-word names get a smaller cap so they fit the (now fixed-width)
+   text column without overflowing onto the poster. */
+.panel__title--long {
+  font-size: clamp(40px, 6vw, 78px);
 }
 .panel__role {
   color: var(--muted-d);

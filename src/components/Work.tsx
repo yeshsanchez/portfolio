@@ -147,7 +147,9 @@ export default function Work() {
             <article className="panel" key={p.index} data-cursor="view">
               <div className="panel__text">
                 <span className="panel__idx">{p.index}</span>
-                <h2 className="panel__title">{p.name}</h2>
+                <h2 className={`panel__title${p.name.length > 8 ? " panel__title--long" : ""}`}>
+                  {p.name}
+                </h2>
                 <span className="panel__role label">{p.role}</span>
                 <p className="panel__desc">{p.description}</p>
                 <div className="panel__tags">
