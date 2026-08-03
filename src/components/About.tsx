@@ -8,6 +8,9 @@ import portrait from "../assets/portrait.png";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+// CS50x certificate lives in /public — link straight to the PDF
+const CERT = `${import.meta.env.BASE_URL}CS50x.pdf`;
+
 // token: [text, style] — "" normal, "em" serif-italic, "b" bold
 const TOKENS: [string, "" | "em" | "b"][] = [
   ["Hey,", ""], ["I'm", ""], ["Yeshua.", ""],
@@ -95,6 +98,19 @@ export default function About() {
           <div className="fact">
             <span className="k label">Available</span>
             <span className="v">Freelance &amp; part-time</span>
+          </div>
+          <div className="fact">
+            <span className="k label">Certification</span>
+            <span className="v">
+              <a
+                className="fact__link"
+                href={CERT}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CS50x — Harvard (edX) <span className="arrow">↗</span>
+              </a>
+            </span>
           </div>
         </div>
       </section>
