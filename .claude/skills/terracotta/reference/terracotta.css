@@ -1,0 +1,182 @@
+/* ============================================================
+   TERRACOTTA — design language token sheet
+   Forest-earthy, editorial, kinetic. Deep pine on warm parchment
+   with a single terracotta clay accent.
+
+   Drop-in: link this file, add the two Google Fonts, done.
+   Everything below is framework-free plain CSS.
+   ============================================================ */
+
+:root {
+  /* ---- palette (forest earthy) ---- */
+  --ink: #0f1d15;      /* deep pine — the dark base (bg on hero/work) */
+  --bone: #ebe5d6;     /* warm oat / parchment — the light base */
+  --muted: #7c8270;    /* sage — secondary text ON light */
+  --muted-d: #839079;  /* moss — secondary text ON dark */
+  --accent: #cc6b47;   /* terracotta clay — THE pop. use it rarely. */
+
+  /* hairline dividers — barely-there, tuned per background */
+  --line: rgba(235, 229, 214, 0.15);   /* on dark  */
+  --line-d: rgba(15, 29, 21, 0.13);    /* on light */
+
+  /* the one signature easing curve — use everywhere */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* page gutter */
+  --pad: 24px;
+}
+
+@media (max-width: 640px) {
+  :root { --pad: 16px; }
+}
+
+/* ---- fonts (add to <head>) ----
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+*/
+
+/* ---------- reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img { display: block; max-width: 100%; }
+
+/* terracotta selection + a visible accent focus ring (accessibility) */
+::selection { background: var(--accent); color: var(--bone); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- type helpers ---------- */
+
+/* the editorial voice — reach for this on emphasized fragments only */
+.serif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+}
+.italic { font-style: italic; }
+.accent { color: var(--accent); }
+
+/* mono-caps label — kickers, nav, captions, tags, links */
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .label { font-size: 11px; letter-spacing: 0.12em; }
+}
+
+/* ---------- section kicker (the "(01) About" header) ---------- */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-d);
+  margin-bottom: clamp(40px, 8vh, 96px);
+}
+.kicker .idx { color: var(--muted); }
+.kicker .ttl { flex: 1; }
+.on-dark .kicker { border-color: var(--line); }
+
+/* ---------- pill tag ---------- */
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: rgba(235, 229, 214, 0.75);
+}
+.on-light .tag {
+  border-color: var(--line-d);
+  color: var(--muted);
+}
+
+/* ---------- animated-underline link (sweeps in from the left) ---------- */
+.link-underline { position: relative; }
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.link-underline:hover::after { transform: scaleX(1); }
+
+/* ---------- arrow nudge (pair with an inline ↗ / ↓ span.arrow) ---------- */
+.arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+.nudge:hover .arrow { transform: translate(3px, -3px); }  /* ↗ up-right */
+.nudge-down:hover .arrow { transform: translateY(3px); }  /* ↓ down     */
+.nudge-up:hover .arrow { transform: translateY(-3px); }   /* ↑ up       */
+
+/* ---------- dashed image placeholder (diagonal hatch) ---------- */
+.img-ph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: rgba(128, 128, 128, 0.03);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 11px,
+    rgba(128, 128, 128, 0.05) 11px 12px
+  );
+}
+.img-ph.on-light { border-color: var(--line-d); }
+
+/* ---------- reduced motion: honor it, always ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

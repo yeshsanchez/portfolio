@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F1D15" />
+  <title>Terracotta — starter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <!--
+    Self-contained Terracotta demo — no build step, no dependencies.
+    The tokens + helpers below mirror reference/terracotta.css; the rest is
+    demo layout. Motion here is plain CSS + a little vanilla JS (custom cursor,
+    IntersectionObserver reveals) to prove the language is framework-agnostic.
+  -->
+  <style>
+    :root {
+      --ink: #0f1d15; --bone: #ebe5d6;
+      --muted: #7c8270; --muted-d: #839079;
+      --accent: #cc6b47;
+      --line: rgba(235, 229, 214, 0.15);
+      --line-d: rgba(15, 29, 21, 0.13);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --pad: 24px;
+    }
+    @media (max-width: 640px) { :root { --pad: 16px; } }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink); color: var(--bone);
+      font-family: "Inter Tight", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    @media (hover: hover) and (pointer: fine) { body { cursor: none; } }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--accent); color: var(--bone); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    .serif { font-family: "Instrument Serif", Georgia, serif; }
+    .italic { font-style: italic; }
+    .accent { color: var(--accent); }
+    .label {
+      font-size: 12px; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 0.14em; line-height: 1;
+    }
+
+    /* ---- fixed chrome (blends over both bases) ---- */
+    .chrome { position: fixed; z-index: 40; mix-blend-mode: difference; color: var(--bone); }
+    .logo { top: var(--pad); left: var(--pad); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+    .nav { top: var(--pad); right: var(--pad); display: flex; gap: 28px; pointer-events: auto; }
+    .nav a { position: relative; }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .nav a:hover::after { transform: scaleX(1); }
+    @media (max-width: 640px) { .nav { display: none; } }
+
+    /* ---- section shell ---- */
+    section { padding: clamp(56px, 12vh, 120px) var(--pad); min-height: 100vh; }
+    .wrap { max-width: 1400px; margin-inline: auto; }
+    .on-light { background: var(--bone); color: var(--ink); }
+    .kicker {
+      display: flex; align-items: center; gap: 16px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--line); margin-bottom: clamp(40px, 8vh, 96px);
+    }
+    .on-light .kicker { border-color: var(--line-d); }
+    .kicker .idx { color: var(--muted-d); }
+    .on-light .kicker .idx { color: var(--muted); }
+
+    /* ---- hero ---- */
+    .hero {
+      display: grid; place-items: center; text-align: center; position: relative;
+      background:
+        radial-gradient(120% 90% at 50% 40%, rgba(204,107,71,0.10), transparent 55%),
+        var(--ink);
+    }
+    .hero__name { line-height: 0.9; }
+    .hero__name .line { display: block; overflow: hidden; }
+    .hero__name .line > span {
+      display: block; font-weight: 600; font-size: clamp(64px, 15vw, 240px);
+      letter-spacing: -0.04em;
+      animation: rise 1s var(--ease) both;
+    }
+    .hero__name .line--2 > span {
+      color: transparent; -webkit-text-stroke: 1.4px var(--bone);
+      animation-delay: 0.09s;
+    }
+    @keyframes rise { from { transform: translateY(110%); } }
+    .cue { position: absolute; bottom: calc(var(--pad) + 4px); left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted-d); }
+    .cue__line { position: relative; width: 1px; height: 40px; background: var(--line); overflow: hidden; }
+    .cue__line::after {
+      content: ""; position: absolute; inset: 0 auto auto 0; width: 1px; height: 12px;
+      background: var(--bone); animation: cue 2.2s var(--ease) infinite;
+    }
+    @keyframes cue { 0% { transform: translateY(-14px); } 100% { transform: translateY(40px); } }
+
+    /* ---- about ---- */
+    .manifesto {
+      font-size: clamp(28px, 4.4vw, 60px); font-weight: 500; line-height: 1.15;
+      letter-spacing: -0.02em; max-width: 22ch;
+    }
+    .em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; letter-spacing: 0; }
+
+    /* ---- work ---- */
+    .panels { display: grid; gap: clamp(32px, 6vh, 72px); }
+    .panel { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+    @media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
+    .panel__text { display: flex; flex-direction: column; gap: 16px; }
+    .panel__idx { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(40px, 6vw, 96px); line-height: 1; color: var(--accent); }
+    .panel__title { font-size: clamp(44px, 8vw, 110px); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
+    .panel__role { color: var(--muted-d); }
+    .panel__desc { font-size: clamp(15px, 1.3vw, 19px); line-height: 1.5; max-width: 46ch; color: rgba(235,229,214,0.82); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: rgba(235,229,214,0.75);
+    }
+    .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+    .plink { display: inline-flex; align-items: center; gap: 8px; width: fit-content; position: relative; }
+    .plink::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease);
+    }
+    .plink:hover::after { transform: scaleX(1); }
+    .plink:hover .arrow { transform: translate(4px, -4px); }
+    .media {
+      aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden;
+      border: 1px dashed var(--line); display: grid; place-items: center;
+      background-color: rgba(128,128,128,0.03);
+      background-image: repeating-linear-gradient(45deg, transparent 0 11px, rgba(128,128,128,0.05) 11px 12px);
+    }
+
+    /* ---- contact ---- */
+    .cta { font-size: clamp(48px, 10vw, 150px); font-weight: 600; letter-spacing: -0.04em; line-height: 0.92; margin: clamp(20px, 6vh, 60px) 0; }
+    .email { font-size: clamp(20px, 3vw, 40px); font-weight: 500; }
+    .email a { position: relative; }
+    .email a:hover { color: var(--accent); }
+
+    /* ---- custom cursor ---- */
+    .cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; display: grid; place-items: center; }
+    .cursor__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: transform 0.35s var(--ease); }
+    .cursor__ring {
+      position: absolute; width: 72px; height: 72px; border: 1.5px solid var(--accent);
+      border-radius: 50%; display: grid; place-items: center; color: var(--accent);
+      transform: scale(0); transition: transform 0.4s var(--ease);
+    }
+    .cursor.is-view .cursor__dot { transform: scale(0); }
+    .cursor.is-view .cursor__ring { transform: scale(1); }
+    @media (hover: none), (max-width: 1023px) { .cursor { display: none; } }
+
+    /* ---- scroll reveal (IntersectionObserver adds .in) ---- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chrome logo">YS˚</div>
+  <nav class="chrome nav">
+    <a class="label" href="#work">Work</a>
+    <a class="label" href="#about">About</a>
+    <a class="label" href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO — kinetic wordmark on pine -->
+  <section class="hero" id="top">
+    <h1 class="hero__name">
+      <span class="line line--1"><span>TERRA</span></span>
+      <span class="line line--2"><span>COTTA</span></span>
+    </h1>
+    <div class="cue" aria-hidden="true">
+      <span class="label">Scroll</span>
+      <span class="cue__line"></span>
+    </div>
+  </section>
+
+  <!-- ABOUT — parchment -->
+  <section class="on-light" id="about">
+    <div class="wrap">
+      <div class="kicker"><span class="idx label">(01)</span><span class="label">About</span></div>
+      <p class="manifesto reveal">
+        A <span class="em">forest-earthy</span>, editorial design language —
+        deep pine on warm parchment, one <span class="accent">terracotta</span>
+        accent, and motion that has <span class="em">weight</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- WORK — pine, two sample panels -->
+  <section id="work">
+    <div class="wrap">
+      <div class="kicker"><span class="idx label">(02)</span><span class="label">Selected Work</span></div>
+      <div class="panels">
+        <article class="panel reveal" data-cursor="view">
+          <div class="panel__text">
+            <span class="panel__idx">01</span>
+            <h2 class="panel__title">Spotter</h2>
+            <span class="panel__role label">Mobile App · Solo Dev</span>
+            <p class="panel__desc">An AI food &amp; calorie tracker built for the Philippines. Snap a meal, get the macros, log it again offline.</p>
+            <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Supabase</span><span class="tag">Gemini</span></div>
+            <a class="plink label" href="#">View Project <span class="arrow">↗</span></a>
+          </div>
+          <div class="media"><span class="label" style="color:var(--muted-d)">Spotter</span></div>
+        </article>
+
+        <article class="panel reveal" data-cursor="view">
+          <div class="panel__text">
+            <span class="panel__idx">02</span>
+            <h2 class="panel__title">Kaiwa</h2>
+            <span class="panel__role label">Desktop App · Solo Dev</span>
+            <p class="panel__desc">A private Japanese tutor that runs entirely on your machine — speak, get corrections, review with spaced repetition. No cloud.</p>
+            <div class="tags"><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">whisper.cpp</span></div>
+            <a class="plink label" href="#">View Project <span class="arrow">↗</span></a>
+          </div>
+          <div class="media"><span class="label" style="color:var(--muted-d)">Kaiwa</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT — parchment -->
+  <section class="on-light" id="contact">
+    <div class="wrap">
+      <div class="kicker"><span class="idx label">(03)</span><span class="label">Contact</span></div>
+      <h2 class="cta reveal">Let's build<br>something <span class="serif italic accent">good.</span></h2>
+      <p class="email reveal"><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+  </section>
+
+  <!-- custom cursor -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"><span class="label">View</span></span>
+  </div>
+
+  <script>
+    // custom cursor — lerp toward pointer, bloom to "View" ring over [data-cursor="view"]
+    (function () {
+      if (window.matchMedia("(hover: none)").matches) return;
+      var el = document.querySelector(".cursor");
+      var pos = { x: innerWidth / 2, y: innerHeight / 2 }, target = { x: pos.x, y: pos.y };
+      addEventListener("mousemove", function (e) {
+        target.x = e.clientX; target.y = e.clientY;
+        var over = e.target.closest && e.target.closest('[data-cursor="view"]');
+        el.classList.toggle("is-view", !!over);
+      });
+      (function tick() {
+        pos.x += (target.x - pos.x) * 0.18;
+        pos.y += (target.y - pos.y) * 0.18;
+        el.style.transform = "translate(" + pos.x + "px," + pos.y + "px) translate(-50%,-50%)";
+        requestAnimationFrame(tick);
+      })();
+    })();
+
+    // scroll reveals — add .in as elements enter
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.2 });
+      document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
+    })();
+  </script>
+</body>
+</html>
