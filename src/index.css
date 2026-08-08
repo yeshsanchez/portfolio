@@ -36,6 +36,34 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Firefox + Chromium 121+ — thin, palette-matched scrollbar so the default
+     chunky white bar (Windows/Chrome) never breaks the dark aesthetic. The
+     transparent track lets the dark canvas (propagated from body) show through. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(235, 229, 214, 0.28) transparent;
+}
+
+/* WebKit/Blink (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(235, 229, 214, 0.28);
+  border-radius: 999px;
+  /* transparent border + content-box clip = a slim, inset pill with breathing room */
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(235, 229, 214, 0.45);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 body {
