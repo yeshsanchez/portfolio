@@ -14,7 +14,7 @@ const CERT = `${import.meta.env.BASE_URL}CS50x.pdf`;
 // token: [text, style] — "" normal, "em" serif-italic, "b" bold
 const TOKENS: [string, "" | "em" | "b"][] = [
   ["Hey,", ""], ["I'm", ""], ["Yeshua.", ""],
-  ["A", ""], ["mobile", "b"], ["and", "b"], ["web", "b"], ["developer", ""],
+  ["A", ""], ["full-stack", "b"], ["mobile", "b"], ["and", "b"], ["web", "b"], ["developer", ""],
   ["based", ""], ["in", ""], ["the", ""], ["Philippines", "em"],
   ["who", ""], ["likes", ""], ["building", ""],
   ["web", ""], ["&", ""], ["mobile", ""], ["apps", ""],

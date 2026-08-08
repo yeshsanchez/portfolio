@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const EMAIL = "yeshuaaeons@gmail.com";
-const CV = `${import.meta.env.BASE_URL}YeshuaSanchezCV2026.pdf`;
+const RESUME = `${import.meta.env.BASE_URL}YeshuaSanchezResume.pdf`;
 
 const SOCIALS: [string, string][] = [
   ["GitHub", "https://github.com/yeshsanchez"],
@@ -96,8 +96,8 @@ export default function Contact() {
         </p>
 
         <nav className="socials" aria-label="Social links">
-          <a className="label dl" href={CV} download>
-            Résumé / CV <span className="arrow">↓</span>
+          <a className="label dl" href={RESUME} download="YeshuaSanchezResume.pdf">
+            Résumé <span className="arrow">↓</span>
           </a>
           {SOCIALS.map(([name, href]) => (
             <a className="label" key={name} href={href} target="_blank" rel="noreferrer">

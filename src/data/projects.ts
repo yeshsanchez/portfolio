@@ -22,7 +22,7 @@ export const projects: Project[] = [
   {
     index: "01",
     name: "Spotter",
-    role: "Mobile App · Solo Dev",
+    role: "Mobile App · Founder & Lead Engineer",
     description:
       "An AI-powered food & calorie tracker built for the Philippines. Snap a meal and Gemini estimates the macros in seconds — then that food is saved to your collection, so you can log it again anytime, even offline. Everything syncs to Supabase once you're back online.",
     tags: ["React Native", "Expo", "TypeScript", "Supabase", "Gemini API"],
@@ -34,7 +34,7 @@ export const projects: Project[] = [
   {
     index: "02",
     name: "Kaiwa",
-    role: "Desktop App · Solo Dev",
+    role: "Desktop App · Founder & Lead Engineer",
     description:
       "会話 — a private Japanese conversation tutor that runs entirely on your own machine. Speak, roleplay 36 scenarios, get live corrections, and review vocab with spaced repetition. No account, no cloud, no subscription.",
     tags: ["FastAPI", "SQLite", "Ollama", "whisper.cpp", "Local-first AI"],
@@ -58,7 +58,7 @@ export const projects: Project[] = [
   {
     index: "04",
     name: "Jao",
-    role: "Mobile + Web · Client Work",
+    role: "Mobile + Web · Freelance Full-Stack",
     description:
       "An ordering app and admin suite for a real bakery — browse a curated menu, order, and leave feedback, while the owner manages products, specials, and orders from a companion dashboard.",
     tags: [".NET MAUI", "ASP.NET Core", "C#", "Cloudinary"],
