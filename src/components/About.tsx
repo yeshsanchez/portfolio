@@ -17,8 +17,7 @@ const TOKENS: [string, "" | "em" | "b"][] = [
   ["A", ""], ["full-stack", "b"], ["mobile", "b"], ["and", "b"], ["web", "b"], ["developer", ""],
   ["based", ""], ["in", ""], ["the", ""], ["Philippines", "em"],
   ["who", ""], ["likes", ""], ["building", ""],
-  ["web", ""], ["&", ""], ["mobile", ""], ["apps", ""],
-  ["that", ""], ["people", ""], ["can", ""], ["actually", "em"], ["use.", "em"],
+  ["things", ""], ["people", ""], ["can", ""], ["actually", "em"], ["use.", "em"],
   ["I", ""], ["love", ""], ["turning", ""], ["random", ""], ["cool", ""], ["ideas", ""],
   ["into", ""], ["things", ""], ["that", ""], ["people", ""], ["can", ""], ["find", ""], ["interesting.", "em"],
 ];
