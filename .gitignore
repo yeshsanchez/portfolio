@@ -12,8 +12,8 @@ dist-ssr
 # source demo footage (uncompressed originals — the web copies live in public/demos)
 videosForProjectDemos/
 
-# local claude config / Claude Code
-.claude/
+# local claude config
+.claude/settings.local.json
 
 # typescript build cache
 *.tsbuildinfo
