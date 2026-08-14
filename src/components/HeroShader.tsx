@@ -10,6 +10,11 @@ import { MeshGradient } from "@paper-design/shaders-react";
  *   - the user prefers reduced motion, or
  *   - the hero has scrolled out of view.
  * The library additionally pauses itself whenever the tab is hidden.
+ *
+ * Perf: `maxPixelCount` caps the canvas at ~720p (vs the library's ~8.3M-px
+ * retina default) and `minPixelRatio={1}` stops it forcing 2x on hi-dpi
+ * screens — the GPU draws ~6x fewer pixels/frame. A soft gradient has no fine
+ * detail, so the grain + vignette hide the downscale completely.
  */
 export default function HeroShader() {
   const ref = useRef<HTMLDivElement>(null);
@@ -41,6 +46,8 @@ export default function HeroShader() {
         swirl={0.12}
         grainOverlay={0.05}
         scale={1.15}
+        minPixelRatio={1}
+        maxPixelCount={1280 * 720}
       />
       {/* vignette keeps the centre dark so the wordmark stays legible */}
       <div className="hero__veil" />
